@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "title": "Запуск рекламной кампании",
+  "description": "Пример дорожной карты в виде холста",
+  "items": [
+    {
+      "id": "research",
+      "label": "Веха M0",
+      "title": "Исследование",
+      "description": "Понять аудиторию и рынок, зафиксировать гипотезы и бюджет до старта производства креативов.",
+      "icon": "🔎",
+      "color": "#8b7cf6",
+      "status": "done",
+      "start": "2026-11-01",
+      "end": "2026-11-10",
+      "priority": "high",
+      "children": [
+        { "id": "audience", "title": "Портрет аудитории", "status": "done" },
+        {
+          "id": "competitors", "title": "Анализ конкурентов", "status": "done",
+          "children": [
+            { "id": "c1", "title": "Собрать 10 конкурентов", "status": "done" },
+            { "id": "c2", "title": "Сравнить офферы", "status": "done" }
+          ]
+        },
+        { "id": "budget", "title": "Утвердить бюджет", "status": "done" }
+      ]
+    },
+    {
+      "id": "creative",
+      "label": "Веха M1",
+      "title": "Креативы",
+      "description": "Тексты, баннеры и видео для основных каналов. Согласование с клиентом по итогам каждого блока.",
+      "icon": "🎨",
+      "color": "#e0a73c",
+      "status": "in_progress",
+      "start": "2026-11-11",
+      "end": "2026-11-25",
+      "priority": "high",
+      "dependsOn": ["research"],
+      "children": [
+        { "id": "texts", "title": "Тексты объявлений", "status": "done" },
+        { "id": "visuals", "title": "Баннеры", "status": "in_progress",
+          "children": [
+            { "id": "v1", "title": "Главный баннер", "status": "done" },
+            { "id": "v2", "title": "Ресайзы под площадки", "status": "todo" }
+          ] },
+        { "id": "video", "title": "Видео 15 секунд", "status": "todo" }
+      ]
+    },
+    {
+      "id": "assets",
+      "label": "Параллельно",
+      "title": "Лицензии и материалы",
+      "description": "Проверка прав на шрифты, музыку и изображения. Идёт одновременно с креативами.",
+      "icon": "📎",
+      "color": "#4f8ef7",
+      "status": "todo",
+      "end": "2026-11-20",
+      "children": [
+        { "id": "fonts", "title": "Проверить шрифты", "status": "todo" },
+        { "id": "music", "title": "Подобрать музыку", "status": "todo" }
+      ]
+    },
+    {
+      "id": "launch",
+      "label": "Веха M2",
+      "title": "Запуск",
+      "description": "Настройка кабинетов, тестовый запуск, контроль показателей первые 3 дня.",
+      "icon": "🚀",
+      "color": "#4caf7d",
+      "status": "todo",
+      "start": "2026-11-26",
+      "end": "2026-12-05",
+      "priority": "medium",
+      "dependsOn": ["creative", "assets"],
+      "children": [
+        { "id": "cabinets", "title": "Настроить рекламные кабинеты", "status": "todo" },
+        { "id": "test", "title": "Тестовый запуск на малом бюджете", "status": "todo" }
+      ]
+    }
+  ],
+  "edges": [
+    { "from": "creative", "to": "assets", "label": "параллельно", "dashed": true }
+  ]
+}
